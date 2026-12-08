@@ -53,7 +53,7 @@ target/
 *.hi
 *~
 *#
-*.pdf
+thesis.pdf
 *.snm
 *.eps
 *.nav
