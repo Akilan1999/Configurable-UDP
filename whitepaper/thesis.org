@@ -60,7 +60,7 @@
 #+LATEX_HEADER: \pagenumbering{roman}
 
 #+TITLE: Configurable UDP
-#+AUTHOR: Akilan Selvacoumar
+#+AUTHOR: The maintainers of this project
 #+OPTIONS: H:5
 
 #+TOC: headlines 4
@@ -85,18 +85,58 @@
 The goal of this project is to design a 
 rust module that 
 creates a framework to your own packet 
-handling protocol on top of a UDP 
+handling protocol on top of a UDP \cite{udp} 
 connection. This means you can design your 
 own protocol from packet structure for a 
-TCP like layer on top of UDP to more fine 
+TCP \cite{TCP} like layer on top of UDP to more fine 
 grained scenarious were you would want 
 lesser heart beat packets for performance 
 reasons.
 
 * Approach
-\includegraphics[width=0.9\textwidth]{diagram/Reliable_udp.pdf}
+\begin{figure*}
+    \includegraphics[width=0.9\textwidth]{diagram/Reliable_udp.pdf}
+    \caption{High level architecture of configurable UDP}
+    \label{fig:arch}
+\end{figure*}
 
+We start section by looking at figure \ref{fig:arch}, which
+describes the boxed approach towards networking. In the
+context of the project towards building layers of rules 
+on top of a open UDP socket. To understand the boxed appproach
+let's define the high level names of the boxes. Each box is 
+packet inside another box (The order is inner to outer boxes): 
 
+** Reliable layer
+The only layer lower to this is the UDP socket created from 
+the kernel itself. The goal of this layer is to send a data
+packet encoded with transaction id set by the layers above it.
+If the receiver side gets the packet an acknowledgement packet (ACK)
+is sent back to the sender meaning the packet is received. Although
+named the reliable layer it needs control from a higher abstraction
+to handle issues such as packet loss. 
+
+** Send and recv 
+This layer is incharge of getting data from the user side
+and checking if the data is successfully reached on the desination.
+if not it tries to resend based on the configuration settings of the
+user. It also allows the users to choose based on each packet sent 
+with independent parameters on whether the packet should sent
+reliably or in the case transmiting video streams reliabiliy would
+not matter. Per send funcion call we can dynamically set the amount of 
+time to wait for an ACK packet before retransmitting the packet
+again. This would allow us to set the retransmission timer based 
+on the RTT (Round Trip Time). The recv layer does not do much
+apart from receiving the packet and decoding the data for the
+application receiver. 
+
+** Application sender/receiver
+This is the user layer where the user needs to send a unique 
+transaction id and provide the data they want to transmit 
+through. This allows full flexibiliy for the user to set
+the sending window of how many packets they want to transmit
+parallely. As it stands the user would have to make sure the data 
+is fixed to the packet size. This is to mainain simpliciy in design.
 
 \bibliographystyle{unsrtnat}
 \bibliography{thesis}
