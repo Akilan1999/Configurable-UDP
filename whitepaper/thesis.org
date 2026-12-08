@@ -1,0 +1,103 @@
+  #+LaTeX_CLASS: phd
+  #+LATEX_HEADER: \linespread{1.5}
+  #+LATEX_HEADER: \usepackage[top=1in, bottom=1in, left=1.8in, right=0.9in]{geometry}
+  #+LATEX_HEADER: \usepackage{etex}
+  #+LaTeX_CLASS_OPTIONS: [integrals, nointegrals,12pt]
+  #+OPTIONS: toc:nil
+  #+LATEX_HEADER: \usepackage{thesis-commands}
+  #+LATEX_HEADER: \usepackage{amsmath}
+  #+LATEX_HEADER: \usepackage{mathtools}
+  #+LATEX_HEADER: \usepackage{graphicx}
+  #+LATEX_HEADER: \usepackage{hyperref}
+  #+LATEX_HEADER: \usepackage{grffile}
+  #+LATEX_HEADER: \usepackage[T1]{fontenc}
+  #+LATEX_HEADER: \usepackage[utf8]{inputenc}
+  #+LATEX_HEADER: \usepackage{lmodern}
+  #+LATEX_HEADER: \usepackage{fancyvrb}
+  #+LATEX_HEADER: \usepackage{tabularx}
+  #+LATEX_HEADER: \usepackage[normalem]{ulem}
+  #+LATEX_HEADER: \usepackage{theorem}
+  #+LATEX_HEADER: \usepackage{listings}
+  #+LATEX_HEADER: \usepackage{array}
+  #+LATEX_HEADER: \usepackage{caption}
+  #+LATEX_HEADER: \usepackage{subcaption}
+  #+LATEX_HEADER: \usepackage{msc/msc}
+  #+LATEX_HEADER: \usepackage{algorithm}
+  #+LATEX_HEADER: \usepackage[nounderscore]{syntax}
+  #+LATEX_HEADER: \usepackage[noend]{algpseudocode}
+  #+LATEX_HEADER: \usepackage[toc,page]{appendix}
+  #+LATEX_HEADER: \usepackage{multicol}
+  #+LATEX_HEADER: \usepackage{wasysym}
+  #+LATEX_HEADER: \usepackage{float}
+  #+LATEX_HEADER: \usepackage{multirow}
+  #+LATEX_HEADER: \usepackage{tikz}
+  #+LATEX_HEADER: \usepackage{cleveref}
+  #+LATEX_HEADER: \usepackage{pbox}
+  #+LATEX_HEADER: \usepackage{arydshln}
+  #+LATEX_HEADER: \usepackage{longtable}
+  #+LATEX_HEADER: \usepackage{ragged2e}
+  #+LATEX_HEADER: \usepackage{chngpage}
+  #+LATEX_HEADER: \usepackage[numbers, sort]{natbib}
+  #+LATEX_HEADER: \usepackage{booktabs} 
+  #+LATEX_HEADER: \lstset{basicstyle=\small\ttfamily,columns=fullflexible}
+  #+LATEX_HEADER: \setlength{\abovecaptionskip}{10pt plus 3pt minus 3pt}
+  #+LATEX_HEADER: \usetikzlibrary{arrows,shapes,shadows,tikzmark,calc}
+  #+LATEX_HEADER: \usetikzmarklibrary{listings}
+  #+LATEX_HEADER: \usepackage{rotating}
+  #+LATEX_HEADER: \degree{Doctor of Philosophy}
+  #+LATEX_HEADER: \department{Mathematical and Computer Sciences}
+  #+LATEX_HEADER: \gmonth{December}
+  #+LATEX_HEADER: \newtheorem{hyp}{Hypothesis}
+  #+LATEX_HEADER: \usepackage{pdfpages}
+  #+LATEX_HEADER: \usepackage{svg}
+    
+  #+LATEX_HEADER: \usepackage{titlesec}
+
+  #+LATEX_HEADER: \emergencystretch=3em
+
+\hypersetup{hidelinks}
+
+#+LATEX_HEADER: \pagenumbering{roman}
+
+#+TITLE: Configurable UDP
+#+AUTHOR: Akilan Selvacoumar
+#+OPTIONS: H:5
+
+#+TOC: headlines 4
+
+# \cleardoublepage
+# \phantomsection
+# \addcontentsline{toc}{chapter}{\listfigurename}
+# \listoffigures
+
+# \cleardoublepage
+# \phantomsection
+# \addcontentsline{toc}{chapter}{\listtablename}
+# \listoftables
+
+# \cleardoublepage
+# \phantomsection
+# \addcontentsline{toc}{chapter}{List of Algorithms}
+# \listofalgorithms
+
+* Motivation
+#+LATEX: \pagenumbering{arabic}
+The goal of this project is to design a 
+rust module that 
+creates a framework to your own packet 
+handling protocol on top of a UDP 
+connection. This means you can design your 
+own protocol from packet structure for a 
+TCP like layer on top of UDP to more fine 
+grained scenarious were you would want 
+lesser heart beat packets for performance 
+reasons.
+
+* Approach
+\includegraphics[width=0.9\textwidth]{diagram/Reliable_udp.pdf}
+
+
+
+\bibliographystyle{unsrtnat}
+\bibliography{thesis}
+
